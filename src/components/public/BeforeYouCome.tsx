@@ -12,7 +12,7 @@ const STEPS = [
   },
   {
     title: 'Work starts when you agree',
-    body: 'Nothing is repaired before you say yes. If you would rather leave it as it is, take it home.',
+    body: 'Nothing is repaired before you say yes. If you decide against it, you take the piece home as it is.',
   },
   {
     title: 'You check it at the counter',

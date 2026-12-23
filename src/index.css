@@ -217,7 +217,7 @@ html.dash {
   .piece { @apply grid grid-cols-1 gap-y-12 py-16 sm:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] sm:gap-x-12 sm:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-x-24 lg:py-28; }
   .piece-title { @apply sm:col-span-2 lg:col-span-1 lg:col-start-2; }
   .piece-photo { @apply relative mx-auto w-[82%] sm:sticky sm:top-28 sm:mx-0 sm:mt-3 sm:w-full sm:self-start lg:relative lg:top-0 lg:col-start-1 lg:mt-0 lg:row-span-2 lg:row-start-1 lg:self-center; }
-  .piece-photo img { @apply aspect-square w-full rounded-full object-cover; }
+  .piece-photo img { @apply aspect-square w-full rounded-full bg-band object-cover; }
   .piece-photo::before { content: ''; @apply absolute -inset-3 rounded-full border border-control; }
   .piece-photo::after { content: ''; @apply absolute -top-3 left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary; }
   .piece-steps { @apply lg:col-start-2; }
