@@ -56,6 +56,7 @@ html.dash {
     line-height: 1.12;
     text-wrap: balance;
   }
+  p, li { text-wrap: pretty; }
   /* One clear focus style everywhere, never removed without a replacement. */
   :focus-visible {
     outline: 3px solid rgb(var(--focus));
@@ -110,7 +111,7 @@ html.dash {
   .hero-free { @apply inline min-h-0; }
 
   .hero-strip { @apply grid grid-cols-1 gap-y-4 py-5 sm:py-6; }
-  .hero-facts { @apply order-last min-h-[80px] border-t border-line pt-3 text-[16px] sm:order-none; }
+  .hero-facts { @apply order-last min-h-[80px] text-balance border-t border-line pt-3 text-[16px] sm:order-none; }
 
   /* The photo runs off the right edge; --u and --v (0 to 1) say where the loupe rests on it. */
   .loupe-stage {
@@ -125,7 +126,15 @@ html.dash {
     margin-top: -12vw;
     background: rgb(var(--page)); /* the photo multiplies with it, so the watch lies on the page color */
   }
-  .loupe-photo { position: absolute; inset: 0; height: 100%; width: 100%; mix-blend-mode: multiply; }
+  .loupe-photo {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    mix-blend-mode: multiply;
+    -webkit-mask: linear-gradient(to right, transparent 18%, #000 25%);
+    mask: linear-gradient(to right, transparent 18%, #000 25%);
+  }
   .loupe-field { position: absolute; inset: 20% 0 0 24%; touch-action: pan-y; cursor: crosshair; -webkit-tap-highlight-color: transparent; }
   .loupe {
     position: absolute;
@@ -180,9 +189,9 @@ html.dash {
 
   .loupe-jewel { position: absolute; left: 50%; top: calc(var(--rim) * -0.5); height: 9px; width: 9px; border-radius: 50%; background: rgb(var(--primary)); box-shadow: 0 0 0 1.5px rgb(var(--steel-dark)); transform: translate(-50%, -50%); }
 
-  .loupe-places { @apply -mx-1 flex flex-wrap gap-x-1 sm:gap-x-4; }
-  .loupe-place { @apply inline-flex min-h-[44px] items-center gap-2 rounded-[2px] px-1 text-[16px] text-ink-muted transition-colors hover:text-ink min-[360px]:pr-1.5; }
-  .loupe-place .ring-no { @apply h-7 w-7 text-[14px] transition-colors; }
+  .loupe-places { @apply -mx-1 flex flex-wrap gap-x-0.5 min-[360px]:gap-x-1 sm:gap-x-4; }
+  .loupe-place { @apply inline-flex min-h-[44px] items-center gap-1 rounded-[2px] px-1 text-[15px] min-[360px]:gap-2 min-[360px]:text-[16px] text-ink-muted transition-colors hover:text-ink min-[360px]:pr-1.5; }
+  .loupe-place .ring-no { @apply h-[22px] w-[22px] text-[13px] transition-colors min-[360px]:h-7 min-[360px]:w-7 min-[360px]:text-[14px]; }
   .loupe-place[aria-pressed='true'] { @apply font-medium text-ink; }
   .loupe-place[aria-pressed='true'] .ring-no { @apply border-primary bg-primary text-on-primary; }
 
@@ -207,7 +216,7 @@ html.dash {
   /* What happens to your piece: the movement seen round, as through a loupe, and four numbered steps. */
   .piece { @apply grid grid-cols-1 gap-y-12 py-16 sm:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] sm:gap-x-12 sm:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-x-24 lg:py-28; }
   .piece-title { @apply sm:col-span-2 lg:col-span-1 lg:col-start-2; }
-  .piece-photo { @apply relative mx-auto w-[82%] sm:mx-0 sm:w-full sm:self-start lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center; }
+  .piece-photo { @apply relative mx-auto w-[82%] sm:sticky sm:top-28 sm:mx-0 sm:mt-3 sm:w-full sm:self-start lg:static lg:col-start-1 lg:mt-0 lg:row-span-2 lg:row-start-1 lg:self-center; }
   .piece-photo img { @apply aspect-square w-full rounded-full object-cover; }
   .piece-photo::before { content: ''; @apply absolute -inset-3 rounded-full border border-control; }
   .piece-photo::after { content: ''; @apply absolute -top-3 left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary; }

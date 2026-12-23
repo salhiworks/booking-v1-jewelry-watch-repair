@@ -48,5 +48,5 @@ export const loupeSpots = [
   { id: 'crown', label: 'Crown', x: 0.438, y: 0.5, note: 'Does it wind, pull out and push back in cleanly? Water and dust often get into a watch here.' },
   { id: 'ring', label: 'Ring', x: 0.562, y: 0.535, note: 'Where metal rubs on metal, and how much of it is left before it wears through.' },
   { id: 'case', label: 'Case', x: 0.71, y: 0.49, note: 'Scratches, dents and worn plating, and whether the back still closes tightly.' },
-  { id: 'clasp', label: 'Clasp', x: 0.6, y: 0.7, note: 'Does it open, close and stay closed? A tired spring is a common reason a chain gets lost.' },
+  { id: 'clasp', label: 'Clasp', x: 0.6, y: 0.685, note: 'Does it open, close and stay closed? A tired spring is a common reason a chain gets lost.' },
 ]
