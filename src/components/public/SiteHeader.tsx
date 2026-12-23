@@ -37,13 +37,13 @@ export function SiteHeader() {
           </span>
         </a>
 
-        <nav aria-label="Main" className="hidden items-center lg:flex">
+        <nav aria-label="Main" className="hidden shrink-0 items-center lg:flex">
           {LINKS.map((l) => (
             <a key={l.href} href={l.href} className="nav-link">
               {l.label}
             </a>
           ))}
-          <a href="#book" className="btn-primary ml-5">
+          <a href="#book" className="btn-primary ml-3 whitespace-nowrap xl:ml-5">
             Book an appointment
           </a>
         </nav>

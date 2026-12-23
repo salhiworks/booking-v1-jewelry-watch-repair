@@ -86,7 +86,7 @@ html.dash {
   .btn-danger { @apply btn bg-danger text-white hover:bg-[#8a1f1f]; }
   .link { @apply font-medium text-link underline decoration-1 underline-offset-4 hover:decoration-2; }
   .plain-link { @apply text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-link hover:decoration-primary; }
-  .nav-link { @apply inline-flex min-h-[44px] items-center px-4 text-[16px] text-ink-muted transition-colors hover:text-ink; }
+  .nav-link { @apply inline-flex min-h-[44px] items-center whitespace-nowrap px-3 xl:px-4 text-[16px] text-ink-muted transition-colors hover:text-ink; }
 
   .h2 { @apply text-[36px] leading-[1.1] sm:text-[44px] lg:text-[54px]; letter-spacing: -0.012em; }
 
@@ -216,7 +216,7 @@ html.dash {
   /* What happens to your piece: the movement seen round, as through a loupe, and four numbered steps. */
   .piece { @apply grid grid-cols-1 gap-y-12 py-16 sm:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] sm:gap-x-12 sm:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-x-24 lg:py-28; }
   .piece-title { @apply sm:col-span-2 lg:col-span-1 lg:col-start-2; }
-  .piece-photo { @apply relative mx-auto w-[82%] sm:sticky sm:top-28 sm:mx-0 sm:mt-3 sm:w-full sm:self-start lg:static lg:col-start-1 lg:mt-0 lg:row-span-2 lg:row-start-1 lg:self-center; }
+  .piece-photo { @apply relative mx-auto w-[82%] sm:sticky sm:top-28 sm:mx-0 sm:mt-3 sm:w-full sm:self-start lg:relative lg:top-0 lg:col-start-1 lg:mt-0 lg:row-span-2 lg:row-start-1 lg:self-center; }
   .piece-photo img { @apply aspect-square w-full rounded-full object-cover; }
   .piece-photo::before { content: ''; @apply absolute -inset-3 rounded-full border border-control; }
   .piece-photo::after { content: ''; @apply absolute -top-3 left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary; }
@@ -275,9 +275,11 @@ html.dash {
 }
 /* Desktop: the watch lies to the right of the words and runs off the edge. */
 @media (min-width: 1024px) {
-  .hero-bench { display: flex; align-items: center; min-height: clamp(560px, calc(100svh - 72px - 146px), 860px); }
+  /* As tall as the window leaves room for, and never taller than the photo. */
+  .hero-bench { --bench: clamp(560px, min(100svh - 218px, 52vw), 860px); display: flex; align-items: center; min-height: var(--bench); }
   .hero-text { display: block; padding-block: 3rem; }
   .hero-title { font-size: clamp(50px, 4.7vw, 72px); max-width: 11.5ch; }
+  .hero-aside { max-width: 28rem; }
   .hero-lead { margin-top: 1.75rem; }
   .loupe-stage {
     --lens: clamp(240px, min(24.5vw, 42svh), 390px);
@@ -286,7 +288,7 @@ html.dash {
     right: -10vw;
     top: 50%;
     margin: 0;
-    width: min(78vw, 1500px);
+    width: max(min(78vw, 1500px), var(--bench) * 1.5);
     transform: translateY(-50%);
   }
   .hero-strip { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 6rem; }
