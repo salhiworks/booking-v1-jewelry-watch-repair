@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colour tokens, as RGB numbers so Tailwind can add opacity. */
+:root {
+  --page: 242 243 244; /* #F2F3F4 */
+  --paper: 255 255 255; /* #FFFFFF */
+  --band: 228 230 233; /* #E4E6E9 */
+  --ink: 27 30 34; /* #1B1E22 */
+  --ink-muted: 86 92 100; /* #565C64 */
+  --ink-soft: 102 108 116; /* #666C74 */
+  --primary: 166 15 60; /* #A60F3C */
+  --primary-dark: 130 10 45; /* #820A2D */
+  --primary-tint: 248 227 233; /* #F8E3E9 */
+  --on-primary: 255 255 255; /* #FFFFFF */
+  --link: 166 15 60; /* #A60F3C */
+  --focus: 166 15 60; /* #A60F3C */
+  --line: 205 209 214; /* #CDD1D6 */
+  --control: 123 130 139; /* #7B828B */
+  /* The loupe's rim: polished steel, from its shadow to its shine. */
+  --steel-dark: 92 99 107; /* #5C636B */
+  --steel: 165 172 180; /* #A5ACB4 */
+  --steel-light: 250 251 252; /* #FAFBFC */
+}
+html.dash {
+  --page: 242 243 244; /* #F2F3F4 */
+  --paper: 255 255 255; /* #FFFFFF */
+  --band: 228 230 233; /* #E4E6E9 */
+  --ink: 27 30 34; /* #1B1E22 */
+  --ink-muted: 86 92 100; /* #565C64 */
+  --ink-soft: 102 108 116; /* #666C74 */
+  --primary: 166 15 60; /* #A60F3C */
+  --primary-dark: 130 10 45; /* #820A2D */
+  --primary-tint: 248 227 233; /* #F8E3E9 */
+  --on-primary: 255 255 255; /* #FFFFFF */
+  --link: 166 15 60; /* #A60F3C */
+  --focus: 166 15 60; /* #A60F3C */
+  --line: 205 209 214; /* #CDD1D6 */
+  --control: 123 130 139; /* #7B828B */
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+    font-weight: 400;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  /* One clear focus style everywhere, never removed without a replacement. */
+  :focus-visible {
+    outline: 3px solid rgb(var(--focus));
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: rgb(var(--primary-tint));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site px-5 sm:px-8; }
+  .caps { @apply text-[13px] font-medium; }
+
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] px-5 font-sans text-[16px] font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn bg-primary text-on-primary hover:bg-primary-dark; }
+  .btn-secondary { @apply btn border border-control bg-paper text-ink hover:border-primary hover:text-link; }
+  .btn-quiet { @apply btn px-3 text-link hover:bg-primary-tint; }
+  .btn-danger { @apply btn bg-danger text-white hover:bg-[#8a1f1f]; }
+  .link { @apply font-medium text-link underline decoration-1 underline-offset-4 hover:decoration-2; }
+  .plain-link { @apply text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-link hover:decoration-primary; }
+  .nav-link { @apply inline-flex min-h-[44px] items-center px-4 text-[16px] text-ink-muted transition-colors hover:text-ink; }
+
+  .h2 { @apply text-[36px] leading-[1.1] sm:text-[44px] lg:text-[54px]; letter-spacing: -0.012em; }
+
+  /* A number in a fine ring: the site's one marker (loupe places, envelopes, steps, booking). */
+  .ring-no { @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-control bg-paper text-[15px] leading-none text-ink; }
+
+  .field-label { @apply mb-1.5 block text-[15px] font-medium text-ink; }
+  .field-hint { @apply mt-1.5 text-[14px] leading-snug text-ink-muted; }
+  .field-error { @apply mt-1.5 text-[14px] font-semibold leading-snug text-danger; }
+  .input { @apply block min-h-[44px] w-full scroll-mb-4 scroll-mt-[6.75rem] rounded-[2px] border border-control bg-paper px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-soft transition-colors focus:border-focus focus-visible:outline-offset-0; }
+  .input[aria-invalid='true'] { @apply border-danger; }
+
+  .panel { @apply border border-line bg-paper; }
+  .skeleton { @apply animate-pulse bg-band; }
+
+  /* The hero: the bench with the watch and the loupe, then one white strip. */
+  .hero-bench { @apply relative; }
+  .hero-text { @apply relative z-10 pt-9 sm:pt-14; pointer-events: none; }
+  .hero-text > * { pointer-events: auto; }
+  .hero-title { font-size: clamp(36px, 10.4vw, 60px); line-height: 1.06; letter-spacing: -0.018em; max-width: 13ch; text-wrap: pretty; }
+  .hero-lead { @apply mt-5 max-w-[27rem] text-[17px] leading-[1.5] text-ink-muted sm:text-[18px]; }
+  .hero-free { @apply inline min-h-0; }
+
+  .hero-strip { @apply grid grid-cols-1 gap-y-4 py-5 sm:py-6; }
+  .hero-facts { @apply min-h-[80px] border-t border-line pt-3 text-[16px]; }
+
+  /* The photo runs off the right edge; --u and --v (0 to 1) say where the loupe rests on it. */
+  .loupe-stage {
+    --zoom: 2;
+    --lens: clamp(184px, 50vw, 300px);
+    --rim: 13px;
+    position: relative;
+    container-type: size;
+    aspect-ratio: 3 / 2;
+    width: 150vw;
+    margin-left: -18vw;
+    margin-top: -14vw;
+    background: rgb(var(--page)); /* the photo multiplies with it, so the watch lies on the page color */
+  }
+  .loupe-photo { position: absolute; inset: 0; height: 100%; width: 100%; mix-blend-mode: multiply; }
+  .loupe-field { position: absolute; inset: 20% 0 0 24%; touch-action: pan-y; cursor: crosshair; -webkit-tap-highlight-color: transparent; }
+  .loupe {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: var(--lens);
+    width: var(--lens);
+    border-radius: 50%;
+    transform: translate3d(calc(var(--u) * 100cqw - 50%), calc(var(--v) * 100cqh - 50%), 0);
+    will-change: transform;
+  }
+  .loupe-glass {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background: rgb(var(--page));
+    isolation: isolate;
+  }
+  .loupe-glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.55), inset 0 6px 22px rgb(var(--ink) / 0.22);
+  }
+  .loupe-large {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(100cqw * var(--zoom));
+    height: calc(100cqh * var(--zoom));
+    max-width: none;
+    mix-blend-mode: multiply;
+    transform: translate3d(calc(var(--lens) / 2 - var(--u) * var(--zoom) * 100cqw), calc(var(--lens) / 2 - var(--v) * var(--zoom) * 100cqh), 0);
+    will-change: transform;
+  }
+  .loupe-rim, .loupe-knurl { position: absolute; border-radius: 50%; }
+  /* Turned and polished steel: the light goes round the ring. */
+  .loupe-rim {
+    inset: calc(var(--rim) * -1);
+    background: conic-gradient(from 20deg, rgb(var(--steel-light)), rgb(var(--steel)) 9%, rgb(var(--steel-dark)) 16%, rgb(var(--steel)) 24%, rgb(var(--steel-light)) 33%, rgb(var(--steel)) 41%, rgb(var(--steel-light)) 50%, rgb(var(--steel)) 58%, rgb(var(--steel-dark)) 66%, rgb(var(--steel)) 76%, rgb(var(--steel-light)) 86%, rgb(var(--steel)) 93%, rgb(var(--steel-light)));
+    box-shadow: 0 0 0 1px rgb(var(--steel-dark) / 0.9), 0 34px 44px -26px rgb(var(--ink) / 0.5);
+    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - var(--rim)), #000 calc(100% - var(--rim) + 0.6px));
+    mask: radial-gradient(closest-side, transparent calc(100% - var(--rim)), #000 calc(100% - var(--rim) + 0.6px));
+  }
+  /* The fine grip cut into the outer edge, as on the crown in the photo. */
+  .loupe-knurl {
+    inset: calc(var(--rim) * -1 - 4px);
+    background: repeating-conic-gradient(rgb(var(--steel-dark)) 0deg 1deg, rgb(var(--steel-light)) 1deg 2.4deg);
+    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4.5px), #000 calc(100% - 4px));
+    mask: radial-gradient(closest-side, transparent calc(100% - 4.5px), #000 calc(100% - 4px));
+  }
+  .loupe-jewel { position: absolute; left: 50%; top: calc(var(--rim) * -0.5); height: 9px; width: 9px; border-radius: 50%; background: rgb(var(--primary)); box-shadow: 0 0 0 1.5px rgb(var(--steel-dark)); transform: translate(-50%, -50%); }
+
+  .loupe-places { @apply -mx-1 flex flex-wrap gap-x-1 sm:gap-x-4; }
+  .loupe-place { @apply inline-flex min-h-[44px] items-center gap-2 rounded-[2px] px-1 text-[16px] text-ink-muted transition-colors hover:text-ink min-[360px]:pr-1.5; }
+  .loupe-place .ring-no { @apply h-7 w-7 text-[14px] transition-colors; }
+  .loupe-place[aria-pressed='true'] { @apply font-medium text-ink; }
+  .loupe-place[aria-pressed='true'] .ring-no { @apply border-primary bg-primary text-on-primary; }
+
+  /* The bench envelopes. The ring stands on the first line. */
+  .env-head { @apply grid grid-cols-1 items-end sm:grid-cols-[minmax(0,1fr)_minmax(0,17rem)] sm:gap-x-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)]; }
+  .env-ring { @apply h-auto w-[62%] max-w-full justify-self-end sm:w-full; mix-blend-mode: multiply; }
+  .env-list { @apply grid grid-cols-1 border-l border-t border-line sm:grid-cols-2; }
+  .env { @apply relative flex flex-col border-b border-r border-line bg-paper px-5 pb-5 pt-[84px] sm:px-7 sm:pb-6 lg:px-9 lg:pb-7; }
+  .env:last-child:nth-child(odd) { @apply sm:col-span-2; }
+  .env-flap { @apply absolute inset-x-0 top-0 h-[42px] w-full text-line; }
+  .env-no { @apply absolute left-1/2 top-[42px] -translate-x-1/2 -translate-y-1/2; }
+  .env-name { @apply break-words text-[24px] leading-[1.18] lg:text-[27px]; }
+  .env-foot { @apply mt-auto flex items-end justify-between gap-4 pt-7; }
+  .env-foot p { @apply flex min-h-[44px] flex-wrap items-center gap-x-5; }
+  .env-book { @apply min-w-[92px]; }
+
+  /* What happens to your piece: the movement seen round, as through a loupe, and four numbered steps. */
+  .piece { @apply grid grid-cols-1 gap-y-9 py-16 sm:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-x-24 lg:gap-y-12 lg:py-28; }
+  .piece-title { @apply lg:col-start-2; }
+  .piece-photo { @apply relative mx-auto w-[86%] max-w-[30rem] lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:w-full lg:self-center; }
+  .piece-photo img { @apply aspect-square w-full rounded-full object-cover; }
+  .piece-photo::before { content: ''; @apply absolute -inset-3 rounded-full border border-control; }
+  .piece-photo::after { content: ''; @apply absolute -top-3 left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary; }
+  .piece-steps { @apply lg:col-start-2; }
+  .piece-steps li { @apply grid grid-cols-[2rem_minmax(0,1fr)] gap-x-5 border-t border-line py-6 first:border-0 first:pt-0 last:pb-0 sm:gap-x-6; }
+
+  /* Hours: plain lines, today marked with a ruby dot. */
+  .hours { @apply w-full text-left text-[17px] sm:text-[18px]; }
+  .hours tr { @apply border-b border-line first:border-t; }
+  .hours th { @apply py-3 pr-4 font-normal; }
+  .hours td { @apply whitespace-nowrap py-3 text-right; }
+  .hours .is-today th, .hours .is-today td { @apply font-semibold text-ink; }
+  .hours-today { @apply ml-3 inline-flex items-center gap-1.5 text-[15px] font-medium text-link; }
+  .hours-today::before { content: ''; @apply h-2 w-2 rounded-full bg-primary; }
+
+  /* The booking flow. Restyle it here (and in Booking.tsx where the layout itself should change). */
+  .bk-section { @apply border-t border-line bg-band; }
+  .bk-pad { @apply py-16 sm:py-20 lg:py-28; }
+  .bk-title { @apply h2; }
+  .bk-intro { @apply mt-5 text-[17px] text-ink-muted sm:text-[18px]; }
+  .bk-card { @apply bg-paper p-5 sm:p-9; }
+  .bk-steps { @apply mb-7 grid grid-cols-3 border-b border-line sm:mb-9; }
+  .bk-step.is-current { box-shadow: inset 0 -2px 0 rgb(var(--primary)); }
+  .bk-step-in { @apply flex min-h-[60px] flex-col items-start justify-center gap-1 pb-3 sm:flex-row sm:items-center sm:justify-start sm:gap-3; }
+  .bk-step-no { @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-control bg-paper text-[15px] text-ink-muted; }
+  .bk-step.is-current .bk-step-no { @apply border-primary bg-primary text-on-primary; }
+  .bk-step-no.is-done { @apply border-ok bg-ok-soft text-ok-ink; }
+  .bk-step-title { @apply text-[27px] leading-[1.15] sm:text-[32px]; }
+  .bk-choices { @apply mt-6 grid grid-cols-1 border-t border-line sm:grid-cols-2 sm:gap-3 sm:border-0; }
+  .bk-choice { @apply grid min-h-[84px] grid-cols-[1.5rem_minmax(0,1fr)_auto] items-start gap-3 border-b border-line bg-paper py-4 text-left transition-colors duration-150 hover:border-primary sm:rounded-[2px] sm:border sm:border-control sm:p-4; }
+  .bk-radio { @apply mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-control bg-paper; }
+  .bk-radio.is-on { @apply border-2 border-primary; }
+  .bk-radio.is-on::after { content: ''; @apply h-3 w-3 rounded-full bg-primary; }
+  .bk-day { @apply flex min-h-[86px] w-[66px] shrink-0 snap-start flex-col items-center justify-center rounded-[2px] border border-control bg-paper text-center text-ink transition-colors duration-150 hover:border-primary; }
+  .bk-day.is-full { @apply cursor-not-allowed border-dashed border-line bg-transparent text-ink-soft; }
+  .bk-time { @apply min-h-[48px] whitespace-nowrap rounded-[2px] border border-control bg-paper px-0.5 text-[14px] text-ink transition-colors duration-150 hover:border-primary min-[360px]:px-1 min-[360px]:text-[16px]; }
+  .bk-choice.is-selected, .bk-day.is-selected, .bk-time.is-selected {
+    @apply border-primary bg-primary-tint text-ink;
+    box-shadow: inset 0 0 0 1px rgb(var(--primary));
+  }
+  .bk-ok { @apply flex h-14 w-14 items-center justify-center rounded-full bg-ok-soft text-ok-ink; }
+  .bk-receipt { @apply mt-7 grid grid-cols-1 gap-x-8 gap-y-5 border-y border-line py-6 sm:grid-cols-2; }
+  .bk-summary { @apply border border-line bg-paper lg:border-0; }
+  .bk-summary-head { @apply border-b border-line px-5 py-4 font-display text-[21px] text-ink; }
+  .bk-summary-foot { @apply border-t border-line px-5 py-4 text-[14px] text-ink-muted; }
+}
+
+/* Tablets: the headline and the words beside it share a line, and the watch lies under both. */
+@media (min-width: 640px) {
+  .hero-text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 2.5rem; align-items: start; }
+  .hero-lead { margin-top: 0.4rem; }
+  .loupe-stage { --rim: 15px; width: 112vw; margin-left: -4vw; margin-top: -11vw; }
+  .hero-strip { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: 2.5rem; }
+  .hero-facts { border-top: 0; border-left: 1px solid rgb(var(--line)); padding: 0.6rem 0 0 1.5rem; }
+}
+/* Desktop: the watch lies to the right of the words and runs off the edge. */
+@media (min-width: 1024px) {
+  .hero-bench { display: flex; align-items: center; min-height: clamp(560px, calc(100svh - 72px - 118px), 860px); }
+  .hero-text { display: block; padding-block: 3rem; }
+  .hero-title { font-size: clamp(50px, 4.7vw, 72px); max-width: 11.5ch; }
+  .hero-lead { margin-top: 1.75rem; }
+  .loupe-stage {
+    --lens: clamp(260px, 24.5vw, 390px);
+    --rim: 17px;
+    position: absolute;
+    right: -10vw;
+    top: 50%;
+    margin: 0;
+    width: min(78vw, 1500px);
+    transform: translateY(-50%);
+  }
+}
+
+/* Numbers, minutes, prices and times line up. */
+.tnum { font-variant-numeric: tabular-nums; }
