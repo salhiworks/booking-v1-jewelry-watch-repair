@@ -52,7 +52,6 @@ export function Hero() {
 
       <div className="border-y border-line bg-paper">
         <div className="wrap hero-strip">
-          <LoupePlaces loupe={loupe} />
           <div className="hero-facts">
             {status && <p className="tnum text-ink">{status}</p>}
             {address && (
@@ -62,6 +61,7 @@ export function Hero() {
               </a>
             )}
           </div>
+          <LoupePlaces loupe={loupe} />
         </div>
       </div>
     </section>

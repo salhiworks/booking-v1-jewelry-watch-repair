@@ -102,7 +102,7 @@ html.dash {
   .skeleton { @apply animate-pulse bg-band; }
 
   /* The hero: the bench with the watch and the loupe, then one white strip. */
-  .hero-bench { @apply relative; }
+  .hero-bench { @apply relative overflow-hidden; }
   .hero-text { @apply relative z-10 pt-9 sm:pt-14; pointer-events: none; }
   .hero-text > * { pointer-events: auto; }
   .hero-title { font-size: clamp(36px, 10.4vw, 60px); line-height: 1.06; letter-spacing: -0.018em; max-width: 13ch; text-wrap: pretty; }
@@ -110,19 +110,19 @@ html.dash {
   .hero-free { @apply inline min-h-0; }
 
   .hero-strip { @apply grid grid-cols-1 gap-y-4 py-5 sm:py-6; }
-  .hero-facts { @apply min-h-[80px] border-t border-line pt-3 text-[16px]; }
+  .hero-facts { @apply order-last min-h-[80px] border-t border-line pt-3 text-[16px] sm:order-none; }
 
   /* The photo runs off the right edge; --u and --v (0 to 1) say where the loupe rests on it. */
   .loupe-stage {
     --zoom: 2;
-    --lens: clamp(184px, 50vw, 300px);
+    --lens: clamp(160px, 50vw, 300px);
     --rim: 13px;
     position: relative;
     container-type: size;
     aspect-ratio: 3 / 2;
     width: 150vw;
     margin-left: -18vw;
-    margin-top: -14vw;
+    margin-top: -12vw;
     background: rgb(var(--page)); /* the photo multiplies with it, so the watch lies on the page color */
   }
   .loupe-photo { position: absolute; inset: 0; height: 100%; width: 100%; mix-blend-mode: multiply; }
@@ -173,12 +173,11 @@ html.dash {
     mask: radial-gradient(closest-side, transparent calc(100% - var(--rim)), #000 calc(100% - var(--rim) + 0.6px));
   }
   /* The fine grip cut into the outer edge, as on the crown in the photo. */
-  .loupe-knurl {
-    inset: calc(var(--rim) * -1 - 4px);
-    background: repeating-conic-gradient(rgb(var(--steel-dark)) 0deg 1deg, rgb(var(--steel-light)) 1deg 2.4deg);
-    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4.5px), #000 calc(100% - 4px));
-    mask: radial-gradient(closest-side, transparent calc(100% - 4.5px), #000 calc(100% - 4px));
-  }
+  .loupe-knurl { inset: calc(var(--rim) * -1 - 5px); height: calc(100% + var(--rim) * 2 + 10px); width: calc(100% + var(--rim) * 2 + 10px); overflow: visible; }
+  .loupe-knurl circle { fill: none; stroke-width: 6px; vector-effect: non-scaling-stroke; }
+  .loupe-knurl .is-steel { stroke: rgb(var(--steel)); }
+  .loupe-knurl .is-cut { stroke: rgb(var(--steel-dark)); }
+
   .loupe-jewel { position: absolute; left: 50%; top: calc(var(--rim) * -0.5); height: 9px; width: 9px; border-radius: 50%; background: rgb(var(--primary)); box-shadow: 0 0 0 1.5px rgb(var(--steel-dark)); transform: translate(-50%, -50%); }
 
   .loupe-places { @apply -mx-1 flex flex-wrap gap-x-1 sm:gap-x-4; }
@@ -189,7 +188,12 @@ html.dash {
 
   /* The bench envelopes. The ring stands on the first line. */
   .env-head { @apply grid grid-cols-1 items-end sm:grid-cols-[minmax(0,1fr)_minmax(0,17rem)] sm:gap-x-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)]; }
-  .env-ring { @apply h-auto w-[62%] max-w-full justify-self-end sm:w-full; mix-blend-mode: multiply; }
+  .env-ring {
+    @apply h-auto w-[62%] max-w-full justify-self-end sm:w-full;
+    mix-blend-mode: multiply;
+    -webkit-mask: linear-gradient(to right, transparent, #000 7%, #000 90%, transparent);
+    mask: linear-gradient(to right, transparent, #000 7%, #000 90%, transparent);
+  }
   .env-list { @apply grid grid-cols-1 border-l border-t border-line sm:grid-cols-2; }
   .env { @apply relative flex flex-col border-b border-r border-line bg-paper px-5 pb-5 pt-[84px] sm:px-7 sm:pb-6 lg:px-9 lg:pb-7; }
   .env:last-child:nth-child(odd) { @apply sm:col-span-2; }
@@ -201,9 +205,9 @@ html.dash {
   .env-book { @apply min-w-[92px]; }
 
   /* What happens to your piece: the movement seen round, as through a loupe, and four numbered steps. */
-  .piece { @apply grid grid-cols-1 gap-y-9 py-16 sm:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-x-24 lg:gap-y-12 lg:py-28; }
-  .piece-title { @apply lg:col-start-2; }
-  .piece-photo { @apply relative mx-auto w-[86%] max-w-[30rem] lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:w-full lg:self-center; }
+  .piece { @apply grid grid-cols-1 gap-y-12 py-16 sm:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] sm:gap-x-12 sm:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-x-24 lg:py-28; }
+  .piece-title { @apply sm:col-span-2 lg:col-span-1 lg:col-start-2; }
+  .piece-photo { @apply relative mx-auto w-[82%] sm:mx-0 sm:w-full sm:self-start lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center; }
   .piece-photo img { @apply aspect-square w-full rounded-full object-cover; }
   .piece-photo::before { content: ''; @apply absolute -inset-3 rounded-full border border-control; }
   .piece-photo::after { content: ''; @apply absolute -top-3 left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary; }
@@ -247,8 +251,8 @@ html.dash {
   .bk-ok { @apply flex h-14 w-14 items-center justify-center rounded-full bg-ok-soft text-ok-ink; }
   .bk-receipt { @apply mt-7 grid grid-cols-1 gap-x-8 gap-y-5 border-y border-line py-6 sm:grid-cols-2; }
   .bk-summary { @apply border border-line bg-paper lg:border-0; }
-  .bk-summary-head { @apply border-b border-line px-5 py-4 font-display text-[21px] text-ink; }
-  .bk-summary-foot { @apply border-t border-line px-5 py-4 text-[14px] text-ink-muted; }
+  .bk-summary-head { @apply border-b border-line px-4 py-4 font-display text-[21px] text-ink; }
+  .bk-summary-foot { @apply border-t border-line px-4 py-4 text-[14px] text-ink-muted; }
 }
 
 /* Tablets: the headline and the words beside it share a line, and the watch lies under both. */
@@ -256,17 +260,18 @@ html.dash {
   .hero-text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 2.5rem; align-items: start; }
   .hero-lead { margin-top: 0.4rem; }
   .loupe-stage { --rim: 15px; width: 112vw; margin-left: -4vw; margin-top: -11vw; }
-  .hero-strip { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: 2.5rem; }
-  .hero-facts { border-top: 0; border-left: 1px solid rgb(var(--line)); padding: 0.6rem 0 0 1.5rem; }
+  .hero-strip { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); column-gap: 2rem; }
+  .hero-facts { border-top: 0; padding-top: 0.6rem; }
+  .hero-places { border-left: 1px solid rgb(var(--line)); padding-left: 1.75rem; }
 }
 /* Desktop: the watch lies to the right of the words and runs off the edge. */
 @media (min-width: 1024px) {
-  .hero-bench { display: flex; align-items: center; min-height: clamp(560px, calc(100svh - 72px - 118px), 860px); }
+  .hero-bench { display: flex; align-items: center; min-height: clamp(560px, calc(100svh - 72px - 146px), 860px); }
   .hero-text { display: block; padding-block: 3rem; }
   .hero-title { font-size: clamp(50px, 4.7vw, 72px); max-width: 11.5ch; }
   .hero-lead { margin-top: 1.75rem; }
   .loupe-stage {
-    --lens: clamp(260px, 24.5vw, 390px);
+    --lens: clamp(240px, min(24.5vw, 42svh), 390px);
     --rim: 17px;
     position: absolute;
     right: -10vw;
@@ -275,6 +280,7 @@ html.dash {
     width: min(78vw, 1500px);
     transform: translateY(-50%);
   }
+  .hero-strip { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 6rem; }
 }
 
 /* Numbers, minutes, prices and times line up. */

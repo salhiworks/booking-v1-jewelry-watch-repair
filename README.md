@@ -72,7 +72,7 @@ The database is the source of truth; the website follows the same rules.
 
 | What | Where |
 | --- | --- |
-| Business name, phone, email, address, time zone, slot interval, notice | Dashboard → **Business settings** (the name field is labelled **Business name**) |
+| Business name, phone, email, address, time zone, slot interval, notice | Dashboard → **Business settings** (the name field is labeled **Business name**) |
 | Services, prices, lengths | Dashboard → **Services** (Repair Assessment is listed first, then the others) |
 | Opening hours and closed days | Dashboard → **Business hours** and **Blocked dates** |
 | Photos | `public/images` and `src/data/images.ts` |
@@ -121,7 +121,9 @@ values. Add both environment variables in your hosting settings and redeploy.
 All photos are used under the [Unsplash License](https://unsplash.com/license) (free for commercial
 use). Thank you to the photographers:
 
-%README_photos%
+- Under the loupe: [Олександр К](https://unsplash.com/photos/close-up-of-an-antique-pocket-watch-with-chain-N12VhrZIQok) (mirrored, in black and white, on a white background)
+- Services and prices: [Peaky Frames](https://unsplash.com/photos/a-black-and-white-photo-of-a-ring-vjmVE32Fakc)
+- What happens to your piece: [Олександр К](https://unsplash.com/photos/HmIwomthlWw) (cropped, softer color)
 
 People in the photos, if any, are not staff or clients of any business using this template.
 Replace the photos with your own whenever you can.

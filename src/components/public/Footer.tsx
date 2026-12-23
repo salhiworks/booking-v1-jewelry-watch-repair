@@ -12,7 +12,7 @@ export function Footer() {
   return (
     <footer className="bg-paper">
       <div className="wrap pb-8 pt-14 sm:pt-16 lg:pt-20">
-        <div className="grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-[minmax(0,6fr)_minmax(0,3fr)_minmax(0,4fr)]">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_minmax(0,4fr)]">
           <div className="flex items-start gap-4 md:col-span-2 lg:col-span-1 lg:gap-5">
             <BrandMark className="h-12 w-12 shrink-0 lg:h-14 lg:w-14" />
             <p className="min-w-0 max-w-[14ch] break-words pt-1 font-display text-[28px] leading-[1.15] lg:text-[34px]">{name || SITE.fallbackName}</p>
@@ -20,7 +20,7 @@ export function Footer() {
           <ul className="text-[16px]">
             {address && (
               <li>
-                <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="plain-link inline-flex min-h-[44px] max-w-[16rem] items-center break-words leading-snug">
+                <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="plain-link inline-flex min-h-[44px] max-w-[14rem] items-center text-balance break-words leading-snug">
                   {address}
                   <span className="sr-only"> (opens Google Maps in a new tab)</span>
                 </a>

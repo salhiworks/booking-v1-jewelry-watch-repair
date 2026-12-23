@@ -154,7 +154,10 @@ export function Loupe({ loupe, className = '' }: { loupe: LoupeState; className?
             className="loupe-large"
           />
         </div>
-        <span className="loupe-knurl" />
+        <svg className="loupe-knurl" viewBox="0 0 200 200" focusable="false">
+          <circle className="is-steel" cx="100" cy="100" r="98.4" />
+          <circle className="is-cut" cx="100" cy="100" r="98.4" pathLength={720} strokeDasharray="1.2 1.8" />
+        </svg>
         <span className="loupe-rim" />
         <span className="loupe-jewel" />
       </div>
@@ -177,7 +180,7 @@ export function Loupe({ loupe, className = '' }: { loupe: LoupeState; className?
 export function LoupePlaces({ loupe }: { loupe: LoupeState }) {
   const { near, goTo } = loupe
   return (
-    <div>
+    <div className="hero-places">
       <div role="group" aria-label="Move the loupe to" className="loupe-places">
         {loupeSpots.map((s, i) => (
           <button key={s.id} type="button" aria-pressed={near === i} onClick={() => goTo(i)} className="loupe-place">

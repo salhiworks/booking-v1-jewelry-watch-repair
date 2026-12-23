@@ -17,7 +17,7 @@ export function Services() {
 
   return (
     <section id="services" aria-labelledby="services-title" className="scroll-mt-24">
-      <div className="wrap pb-20 pt-16 sm:pt-20 lg:pb-28 lg:pt-24">
+      <div className="wrap pb-20 pt-16 lg:pb-28 lg:pt-20">
         <div className="env-head">
           <div className="pb-10 lg:pb-14">
             <h2 id="services-title" className="h2">
